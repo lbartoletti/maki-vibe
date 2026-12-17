@@ -1,0 +1,13 @@
+min_maki_version = "0.7.0"
+providers = ["vibe"]
+
+# run starts the proxy and vibe; net reaches the proxy on loopback;
+# fs_read locates the package, the state directory and maki's working
+# directory; env reads $VIBE_BIN. vibe itself reaches api.mistral.ai as a
+# child of the `run` permission, like opencode does.
+[permissions]
+run = true
+net = true
+env = true
+fs_read = true
+net_hosts = ["127.0.0.1"]
